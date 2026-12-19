@@ -1,0 +1,54 @@
+
+# Task Manager (Python)
+
+## T1: Modular utility
+Tasks add, list, complete panna:
+```
+python main.py
+```
+
+## T2: FastAPI REST service
+Install:
+```
+python -m pip install "fastapi[standard]"
+```
+Run:
+```
+python -m fastapi dev api.py
+```
+Test: http://127.0.0.1:8000/docs
+
+- GET /tasks
+- POST /tasks
+- PUT /tasks/{task_id}/complete
+## T3: SQLite database
+Tasks `tasks.db` (SQLite) file-la save aagum.
+`task_manager.py` table-a automatic-a create pannum.
+CLI and API rendum adhe database use pannum.
+
+## T4: External API
+`python external_api.py` run pannaa, JSONPlaceholder API-lendhu
+3 sample tasks eduthu database-la add pannum.
+Timeout and HTTP error handling irukku.
+## T5: Task Completion API
+
+- Created a task using POST /tasks.
+- Retrieved tasks using GET /tasks.
+- Completed a task using PUT /tasks/{task_id}/complete.
+- Tested API using FastAPI Swagger UI.
+- Received 200 OK response.
+- Task completed successfully.
+## Run locally
+pip install -r requirements.txt
+uvicorn api:app --reload
+
+## Run with Docker
+docker build -t task-api .
+docker run -p 8000:8000 task-api
+
+## Run tests
+pip install pytest httpx
+python -m pytest -v
+
+## Auth
+Send header: X-API-Key
