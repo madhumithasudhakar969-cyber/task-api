@@ -52,3 +52,22 @@ python -m pytest -v
 
 ## Auth
 Send header: X-API-Key
+
+## Internal Automation API (P01)
+
+A FastAPI service for internal workflows: task tracking and team updates.
+
+### Endpoints (all need the X-API-Key header)
+
+| Method | Path | What it does |
+|--------|------|--------------|
+| GET | /tasks | List all tasks |
+| POST | /tasks | Create a task |
+| PUT | /tasks/{task_id}/complete | Mark a task as complete |
+| DELETE | /tasks/{task_id} | Delete a task |
+| GET | /updates | List team updates |
+| POST | /updates | Add a team update (member, message) |
+
+### Run tests
+
+    python -m pytest -v

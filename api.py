@@ -8,7 +8,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 from config import API_KEY, LOG_FILE
-from task_manager import add_task, complete_task, load_tasks
+from task_manager import add_task, complete_task, load_tasks, add_update, load_updates, delete_task
 
 logging.basicConfig(
     filename=LOG_FILE,
@@ -30,6 +30,9 @@ def check_key(key: str = Depends(key_header)):
 class TaskIn(BaseModel):
     title: str = Field(min_length=1, pattern=r"\S")
 
+class UpdateIn(BaseModel):
+    member: str = Field(min_length=1)
+    message: str = Field(min_length=1)
 
 @app.exception_handler(Exception)
 async def handle_errors(request: Request, exc: Exception):
@@ -54,3 +57,20 @@ def finish_task(task_id: int):
         raise HTTPException(status_code=404, detail="Task not found")
     logging.info("Task completed: %s", task_id)
     return {"message": "Task completed"}
+
+@app.get("/updates", dependencies=[Depends(check_key)])
+def list_updates():
+    return load_updates()
+
+
+@app.post("/updates", status_code=201, dependencies=[Depends(check_key)])
+def create_update(data: UpdateIn):
+    logging.info("Update added by: %s", data.member)
+    return add_update(data.member, data.message)
+
+@app.delete("/tasks/{task_id}", dependencies=[Depends(check_key)])
+def remove_task(task_id: int):
+    if not delete_task(task_id):
+        raise HTTPException(status_code=404, detail="Task not found")
+    logging.info("Task deleted: %s", task_id)
+    return {"message": "Task deleted"}

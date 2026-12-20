@@ -13,6 +13,12 @@ def connect():
         "title TEXT NOT NULL, "
         "done INTEGER NOT NULL DEFAULT 0)"
     )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS updates ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        "member TEXT NOT NULL, "
+        "message TEXT NOT NULL)"
+    )
     return conn
 
 
@@ -34,4 +40,27 @@ def add_task(title):
 def complete_task(task_id):
     with closing(connect()) as conn, conn:
         cur = conn.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
+    return cur.rowcount > 0
+
+def add_update(member, message):
+    member = member.strip()
+    message = message.strip()
+    if not member or not message:
+        raise ValueError("Member and message required")
+    with closing(connect()) as conn, conn:
+        cur = conn.execute(
+            "INSERT INTO updates (member, message) VALUES (?, ?)",
+            (member, message),
+        )
+    return {"id": cur.lastrowid, "member": member, "message": message}
+
+
+def load_updates():
+    with closing(connect()) as conn:
+        rows = conn.execute("SELECT id, member, message FROM updates").fetchall()
+    return [{"id": i, "member": m, "message": msg} for i, m, msg in rows]
+
+def delete_task(task_id):
+    with closing(connect()) as conn, conn:
+        cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
     return cur.rowcount > 0
