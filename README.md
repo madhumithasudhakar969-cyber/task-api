@@ -30,14 +30,16 @@ CLI and API rendum adhe database use pannum.
 `python external_api.py` run pannaa, JSONPlaceholder API-lendhu
 3 sample tasks eduthu database-la add pannum.
 Timeout and HTTP error handling irukku.
-## T5: Task Completion API
+## T5: Auth, logging, error handling, config
 
-- Created a task using POST /tasks.
-- Retrieved tasks using GET /tasks.
-- Completed a task using PUT /tasks/{task_id}/complete.
-- Tested API using FastAPI Swagger UI.
-- Received 200 OK response.
-- Task completed successfully.
+- API key authentication (X-API-Key header)
+- Logging, error handling
+- Settings: config.py
+
+## T6: Containerize, test, deploy
+
+- Dockerfile, test_api.py
+- Live: https://task-api-z93g.onrender.com/docs
 ## Run locally
 pip install -r requirements.txt
 uvicorn api:app --reload
