@@ -71,3 +71,18 @@ A FastAPI service for internal workflows: task tracking and team updates.
 ### Run tests
 
     python -m pytest -v
+
+    ## Internship Tasks (26T-M2-PY)
+
+| Task | What | Files |
+|---|---|---|
+| T1 | Modular utility | task_manager.py, main.py |
+| T2 | FastAPI REST service | api.py |
+| T3 | SQLite database | task_manager.py |
+| T4 | External API | external_api.py |
+| T5 | Auth, logging, error handling, config | api.py, config.py |
+| T6 | Docker, tests, deploy | Dockerfile, test_api.py |
+
+**Project P01:** Internal Automation API (/updates, DELETE /tasks)
+
+**Live demo:** https://task-api-z93g.onrender.com/docs
